@@ -28,7 +28,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 }
 ```
 
-For a more complex example, see the [resource allocation problem](https://github.com/lovasoa/good_lp/blob/main/tests/resource_allocation_problem.rs).
+For a more complex example, see the [resource allocation problem](https://github.com/rust-or/good_lp/blob/main/tests/resource_allocation_problem.rs).
 
 ## Features and limitations
 
@@ -40,6 +40,15 @@ For a more complex example, see the [resource allocation problem](https://github
 - **Not a solver**. This crate uses other rust crates to provide the solvers.
   There is no solving algorithm in good_lp itself. If you have an issue with a solver,
   report it to the solver directly. See below for the list of supported solvers.
+
+## Determinism
+
+good_lp deterministically constructs a model when variables, coefficients, and constraints are
+supplied in a deterministic order. In particular, an unordered collection such as a `HashMap`
+can make the order of dynamically added variables or constraints non-deterministic.
+
+To the best of our knowledge, none of the supported solvers provides a determinism guarantee.
+Consequently, good_lp makes no guarantee that solving a model returns deterministic results.
 
 ### Contributing
 
@@ -62,7 +71,14 @@ constraints using an idiomatic rust syntax.
 ## Usage examples
 
 You can find a resource allocation problem example in
-[`resource_allocation_problem.rs`](https://github.com/lovasoa/good_lp/blob/main/tests/resource_allocation_problem.rs).
+[`resource_allocation_problem.rs`](https://github.com/rust-or/good_lp/blob/main/tests/resource_allocation_problem.rs).
+
+The macros (`variables!`, `constraint!`) are convenient, but not required.
+If your problem is built dynamically (its variables and constraints are only known at
+run time), see the
+[macro-free example](https://github.com/rust-or/good_lp/blob/main/tests/no_macro_example.rs)
+which uses `ProblemVariables::new`, `Variable`, `Expression` and
+`SolverModel::add_constraint` directly.
 
 ## Solvers
 
